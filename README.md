@@ -1,1 +1,1 @@
-[index.html.html](https://github.com/user-attachments/files/29848929/index.html.html)
+리드미는 메모장 역할을 하는 장소
