@@ -529,7 +529,12 @@ function App(){
     }
   }
 
-  function exitQuiz(){ setScreen("subject"); }
+  async function exitQuiz(){
+    await updateSubject(activeId, {
+      inProgress: { questions, answers, current }
+    });
+    setScreen("subject");
+  }
 
   async function retakeWrongOnly(){
     const wrongQs = questions.filter((_,i) => answers[i] && !answers[i].correct);
