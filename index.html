@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -374,7 +375,8 @@ function App(){
 
   async function loginWithGoogle(){
     setAuthLoading(true);
-    await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.href } });
+    const redirectTo = window.location.origin + window.location.pathname;
+    await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
   }
 
   async function loginWithEmail(){
