@@ -9,7 +9,14 @@
 <body style="margin:0;">
 <div id="app"></div>
 
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
 <style>
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  font-size: 20px;
+  line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+}
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
   :root{
     --purple:#7C3AED; --purple-deep:#5B21B6; --purple-light:#F3ECFE; --purple-border:#C4B5FD;
@@ -73,7 +80,7 @@
   .header-plain .iconbtn{ width:34px; height:34px; border-radius:10px; border:1.5px solid var(--border); background:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:15px; color:var(--gray); }
   .back-arrow{ width:30px; height:30px; border:none; background:none; cursor:pointer; font-size:18px; color:var(--gray); display:flex; align-items:center; }
 
-  /* ---- Home hero (보라색 박스 메인타이틀)---- */
+  /* ---- Home hero ---- */
   .home-hero{ background:linear-gradient(160deg,var(--purple),var(--purple-deep)); padding:22px 20px 22px; border-radius:0 0 28px 28px; color:#fff; position:relative; }
   .hero-top{ display:flex; align-items:center; justify-content:space-between; }
   .hero-top h1{ color:#fff; font-size:19px; font-weight:800; margin:0; letter-spacing:-0.01em; }
@@ -659,8 +666,8 @@ function App(){
             <div className="hero-top">
               <h1>퀴즈 메이커</h1>
               <div className="hero-top-right">
-                <button className="iconbtn light" onClick={() => setScreen("stats")}>📊</button>
-                <button className="iconbtn light" onClick={logout} title="로그아웃">↩</button>
+                <button className="iconbtn light" onClick={() => setScreen("stats")}><span className="material-symbols-outlined">manage_search</span></button>
+                <button className="iconbtn light" onClick={logout} title="로그아웃"><span className="material-symbols-outlined">logout</span></button>
               </div>
             </div>
             <p className="hero-lead">{profile ? `${profile.nickname}님,` : ""} 과목을 선택해서 자료를 올리고 퀴즈를 풀어봐.</p>
