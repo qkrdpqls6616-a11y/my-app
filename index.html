@@ -258,13 +258,19 @@ async function loadSubjectsFromDB(userId){
 
 async function saveSubjectToDB(userId, subject){
   try{
-    const { error } = await sb.from('subjects').upsert({
-      user_id: userId, subject_key: subject.id, name: subject.name,
-      material_name: subject.materialName, material_length: subject.materialLength,
-      in_progress: subject.inProgress, history: subject.history, updated_at: new Date().toISOString()
-    }, { onConflict: 'user_id,subject_key' });
-    if(error) console.error(error);
-  }catch(e){ console.error(e); }
+    const payload = {
+      user_id: userId,
+      subject_key: subject.id,
+      name: subject.name,
+      material_name: subject.materialName || '',
+      material_length: subject.materialLength || 0,
+      in_progress: subject.inProgress || null,
+      history: subject.history || [],
+      updated_at: new Date().toISOString()
+    };
+    const { error } = await sb.from('subjects').upsert(payload, { onConflict: 'user_id,subject_key' });
+    if(error) console.error('saveSubjectToDB error:', error);
+  }catch(e){ console.error('saveSubjectToDB exception:', e); }
 }
 
 async function saveMaterialToDB(userId, subjectKey, text){
@@ -411,12 +417,16 @@ function App(){
     return newSubs;
   }
 
-  function openSubject(id){
+  async function openSubject(id){
     setActiveId(id);
-    const s = subjects.find(x => x.id === id);
     setExtractedText("");
-    setFileName(s && s.materialName ? s.materialName : "");
     setError("");
+    if(user){
+      const subs = await loadSubjectsFromDB(user.id);
+      setSubjects(subs);
+      const s = subs.find(x => x.id === id);
+      setFileName(s && s.materialName ? s.materialName : "");
+    }
     setScreen("subject");
   }
 
