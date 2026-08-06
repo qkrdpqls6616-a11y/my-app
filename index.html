@@ -387,13 +387,14 @@ function App(){
   }
 
   async function loginWithEmail(mode){
+    if(authLoading) return;
     setAuthLoading(true); setError("");
     try{
       let result;
       if(mode === 'signup'){
         result = await sb.auth.signUp({ email: emailInput, password: pwInput });
         if(result.error) throw result.error;
-        setError("가입 완료! 이메일 확인 후 로그인해줘.");
+        setError("✅ 가입 완료! 이메일 확인 후 로그인해줘.");
       } else {
         result = await sb.auth.signInWithPassword({ email: emailInput, password: pwInput });
         if(result.error) throw result.error;
@@ -601,11 +602,11 @@ function App(){
             </label>
 
             <div style={{display:"flex", gap:8}}>
-              <button className="btn" style={{flex:1}} onClick={()=>loginWithEmail("login")} disabled={authLoading || !emailInput || !pwInput}>
-                로그인
+              <button className="btn" style={{flex:1}} onClick={()=>loginWithEmail("login")} disabled={!emailInput || !pwInput}>
+                {authLoading ? "처리 중..." : "로그인"}
               </button>
-              <button className="btn" style={{flex:1, background:"#fff", color:"var(--purple)", border:"1.5px solid var(--purple)"}} onClick={()=>loginWithEmail("signup")} disabled={authLoading || !emailInput || !pwInput}>
-                회원가입
+              <button className="btn" style={{flex:1, background:"#fff", color:"var(--purple)", border:"1.5px solid var(--purple)"}} onClick={()=>loginWithEmail("signup")} disabled={!emailInput || !pwInput}>
+                {authLoading ? "처리 중..." : "회원가입"}
               </button>
             </div>
           </div>
