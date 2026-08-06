@@ -579,6 +579,7 @@ function App(){
       )}
 
       {/* LOGIN */}
+      {/* LOGIN */}
       {screen === "login" && (
         <div className="login-page">
           <img className="login-mascot" src={window.MASCOT_SRC} alt="" />
@@ -594,20 +595,45 @@ function App(){
 
           <div className="login-email-form">
             <input className="login-input" type="email" placeholder="이메일" value={emailInput} onChange={e=>setEmailInput(e.target.value)} />
-            <input className="login-input" type="password" placeholder="비밀번호 (6자 이상)" value={pwInput} onChange={e=>setPwInput(e.target.value)} onKeyDown={e=>e.key==="Enter"&&loginWithEmail("login")} />
+            <input className="login-input" type="password" placeholder="비밀번호" value={pwInput} onChange={e=>setPwInput(e.target.value)} onKeyDown={e=>e.key==="Enter"&&loginWithEmail("login")} />
 
-            <label style={{display:"flex", alignItems:"center", gap:8, fontSize:13, color:"var(--gray)", margin:"6px 0 10px", cursor:"pointer"}}>
+            <label style={{display:"flex", alignItems:"center", gap:8, fontSize:13, color:"var(--gray)", margin:"6px 0 12px", cursor:"pointer"}}>
               <input type="checkbox" checked={rememberMe} onChange={e=>setRememberMe(e.target.checked)} style={{accentColor:"var(--purple)", width:15, height:15}} />
               로그인 상태 유지
             </label>
 
-            <div style={{display:"flex", gap:8}}>
-              <button className="btn" style={{flex:1}} onClick={()=>loginWithEmail("login")} disabled={!emailInput || !pwInput}>
-                {authLoading ? "처리 중..." : "로그인"}
-              </button>
-              <button className="btn" style={{flex:1, background:"#fff", color:"var(--purple)", border:"1.5px solid var(--purple)"}} onClick={()=>loginWithEmail("signup")} disabled={!emailInput || !pwInput}>
-                {authLoading ? "처리 중..." : "회원가입"}
-              </button>
+            <button className="btn" onClick={()=>loginWithEmail("login")} disabled={!emailInput || !pwInput}>
+              {authLoading ? "처리 중..." : "로그인"}
+            </button>
+
+            <div style={{textAlign:"center", marginTop:16}}>
+              <span style={{fontSize:13, color:"var(--gray)"}}>계정이 없어? </span>
+              <button onClick={()=>{ setError(""); setScreen("signup"); }} style={{border:"none", background:"none", color:"var(--purple)", fontWeight:700, fontSize:13, cursor:"pointer"}}>회원가입</button>
+            </div>
+          </div>
+
+          {error && <div className="err" style={{marginTop:12}}>{error}</div>}
+        </div>
+      )}
+
+      {/* SIGNUP */}
+      {screen === "signup" && (
+        <div className="login-page">
+          <img className="login-mascot" src={window.MASCOT_SRC} alt="" />
+          <div className="login-title">회원가입</div>
+          <div className="login-sub">이메일과 비밀번호를 입력해줘!</div>
+
+          <div className="login-email-form">
+            <input className="login-input" type="email" placeholder="이메일" value={emailInput} onChange={e=>setEmailInput(e.target.value)} />
+            <input className="login-input" type="password" placeholder="비밀번호 (6자 이상)" value={pwInput} onChange={e=>setPwInput(e.target.value)} onKeyDown={e=>e.key==="Enter"&&loginWithEmail("signup")} />
+
+            <button className="btn" style={{marginTop:8}} onClick={()=>loginWithEmail("signup")} disabled={!emailInput || !pwInput}>
+              {authLoading ? "처리 중..." : "회원가입하기"}
+            </button>
+
+            <div style={{textAlign:"center", marginTop:16}}>
+              <span style={{fontSize:13, color:"var(--gray)"}}>이미 계정이 있어? </span>
+              <button onClick={()=>{ setError(""); setScreen("login"); }} style={{border:"none", background:"none", color:"var(--purple)", fontWeight:700, fontSize:13, cursor:"pointer"}}>로그인</button>
             </div>
           </div>
 
